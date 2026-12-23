@@ -187,7 +187,7 @@ suptix/
 │   ├── lib/                      # Clientes Supabase SSR, versión, validación Zod, SLA, CSV seguro y rate limiting
 │   ├── services/                 # Servicios de dominio (tickets, administración, correo transaccional)
 │   └── tests/                    # Pruebas unitarias de seguridad, estados, SLA y CSV
-└── supabase/migrations/          # 6 migraciones SQL reproducibles (esquema, RLS, storage, realtime, SLA)
+└── supabase/migrations/          # 7 migraciones SQL reproducibles (esquema, RLS, storage, realtime, SLA)
 ```
 
 ---
@@ -228,7 +228,7 @@ EMAIL_FROM="SUPTIX <notificaciones@tu-dominio.com>"
 
 ### 3. Aplicar migraciones en Supabase
 
-Ejecuta en orden las 6 migraciones ubicadas en [`supabase/migrations/`](./supabase/migrations/):
+Ejecuta en orden las 7 migraciones ubicadas en [`supabase/migrations/`](./supabase/migrations/):
 
 1. `20261221190001_core_schema_and_types.sql` — Tablas base, enums e índices.
 2. `20261221190002_triggers_audit_rate_limits_and_rls.sql` — Helpers `private.*`, triggers anti-escalación, `audit_logs` y políticas RLS.
@@ -236,6 +236,7 @@ Ejecuta en orden las 6 migraciones ubicadas en [`supabase/migrations/`](./supaba
 4. `20261221190004_team_review_auto_assign.sql` — Visibilidad por equipo y auto-asignación al pasar a `En revisión`.
 5. `20261221190005_realtime_notifications.sql` — Tabla `notifications`, triggers seguros y publicación en Supabase Realtime.
 6. `20261222120001_sla_macros_profile_edit_and_rate_limit_rpc.sql` — Motor de SLA, edición controlada, macros `response_templates` y RPC distribuida `consume_rate_limit`.
+7. `20261223143000_harden_rate_limit_security_invoker.sql` — Endurecimiento de `consume_rate_limit` a `SECURITY INVOKER` con RLS estricto e índice compuesto en `private.rate_limit_events`.
 
 ### 4. Iniciar en desarrollo
 

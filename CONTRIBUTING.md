@@ -28,13 +28,14 @@ Gracias por tu interés en mejorar **SUPTIX**. Este documento resume cómo confi
    cp .env.example .env.local
    ```
    Completa `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. **Nunca** agregues claves `service_role` o `sb_secret_*` en variables `NEXT_PUBLIC_*`.
-4. Aplica las 6 migraciones SQL ubicadas en `supabase/migrations/` en orden numérico (usando `supabase db push` o el SQL Editor de Supabase):
+4. Aplica las 7 migraciones SQL ubicadas en `supabase/migrations/` en orden numérico (usando `supabase db push` o el SQL Editor de Supabase):
    - `20261221190001_core_schema_and_types.sql`
    - `20261221190002_triggers_audit_rate_limits_and_rls.sql`
    - `20261221190003_private_storage_bucket_and_policies.sql`
    - `20261221190004_team_review_auto_assign.sql`
    - `20261221190005_realtime_notifications.sql`
    - `20261222120001_sla_macros_profile_edit_and_rate_limit_rpc.sql`
+   - `20261223143000_harden_rate_limit_security_invoker.sql`
 5. Inicia el servidor de desarrollo:
    ```bash
    npm run dev
