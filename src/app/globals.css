@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  /* Core Brand Palette */
+  --bg-primary: #090909;
+  --surface-card: #171717;
+  --surface-elevated: #1f1f1f;
+  --accent-neon: #ff5a00;
+  --accent-neon-hover: #ff6e1f;
+  --text-primary: #f2f2f2;
+  --text-secondary: #777777;
+  --text-muted-readable: #a3a3a3;
+
+  /* Mandatory 3 Ticket Status Colors */
+  --status-pending: #ff3030;
+  --status-review: #ff5a00;
+  --status-completed: #b7f000;
+
+  /* Material Design 3 Shape & Motion Tokens */
+  --m3-radius-sm: 10px;
+  --m3-radius-md: 14px;
+  --m3-radius-lg: 20px;
+  --m3-radius-xl: 28px;
+  --m3-easing: cubic-bezier(0.2, 0, 0, 1);
+
+  /* shadcn/ui semantic tokens mapped to the SUPTIX palette */
+  --background: #090909;
+  --foreground: #f2f2f2;
+  --card: #171717;
+  --card-foreground: #f2f2f2;
+  --border: rgba(242, 242, 242, 0.1);
+  --input: rgba(242, 242, 242, 0.12);
+  --ring: #ff5a00;
+  --muted: #171717;
+  --muted-foreground: #8a8a8a;
+  --primary: #ff5a00;
+  --primary-foreground: #090909;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: rgba(242, 242, 242, 0.08);
+}
+
+html,
+body {
+  background-color: #090909;
+  color: #f2f2f2;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Accessible keyboard focus ring aligned with Material Design 3 + Neon Orange */
+:focus-visible {
+  outline: 2px solid #ff5a00;
+  outline-offset: 2px;
+}
+
+/* Glassmorphism surfaces */
+.glass-panel {
+  background: linear-gradient(
+    155deg,
+    rgba(28, 28, 28, 0.76) 0%,
+    rgba(17, 17, 17, 0.68) 100%
+  );
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(242, 242, 242, 0.1);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(242, 242, 242, 0.07);
+}
+
+.glass-subtle {
+  background: rgba(23, 23, 23, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 242, 242, 0.08);
+}
+
+.m3-surface {
+  background-color: #171717;
+  border: 1px solid rgba(242, 242, 242, 0.08);
+  border-radius: var(--m3-radius-lg);
+  transition:
+    border-color 180ms var(--m3-easing),
+    background-color 180ms var(--m3-easing),
+    transform 180ms var(--m3-easing),
+    box-shadow 180ms var(--m3-easing);
+}
+
+.m3-surface-interactive:hover {
+  border-color: rgba(255, 90, 0, 0.34);
+  background-color: #1b1b1b;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+}
+
+.neon-accent-glow {
+  box-shadow:
+    0 0 0 1px rgba(255, 90, 0, 0.4),
+    0 8px 28px rgba(255, 90, 0, 0.24);
+}
+
+/* Subtle custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+@keyframes m3-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes sbin {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.m3-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: m3-shimmer 1.6s infinite linear;
+}

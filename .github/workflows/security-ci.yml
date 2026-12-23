@@ -1,0 +1,46 @@
+name: Security & Quality Gate
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Secret Scan, Dependency Audit, Typecheck & Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Scan tracked files for leaked Supabase secrets or private keys
+        run: |
+          if git grep -nE "(sb_secret_[A-Za-z0-9_-]{12,}|SUPABASE_SERVICE_ROLE_KEY=eyJ|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)" -- ':!.github/workflows/security-ci.yml'; then
+            echo "ERROR: Se detectó una posible clave secreta expuesta en el repositorio."
+            exit 1
+          fi
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Audit npm vulnerabilities (high/critical)
+        run: npm audit --audit-level=high
+
+      - name: TypeScript strict check
+        run: npx tsc --noEmit
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: Run security & domain tests
+        run: npm test
