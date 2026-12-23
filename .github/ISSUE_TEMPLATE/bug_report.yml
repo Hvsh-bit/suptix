@@ -1,0 +1,45 @@
+name: Reporte de Error (Bug)
+description: Reporta un comportamiento inesperado en SUPTIX
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar un problema. **Si se trata de una vulnerabilidad de seguridad, no abras un issue público**: usa **Security → Advisories** según `SECURITY.md`.
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del problema
+      placeholder: Describe qué ocurrió y qué esperabas que sucediera.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. Inicia sesión con rol ...
+        2. Ve a ...
+        3. Haz clic en ...
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Rol involucrado
+      options:
+        - Cliente
+        - Agente
+        - Supervisor
+        - Administrador
+        - No autenticado
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de SUPTIX
+      placeholder: Ej. v1.0.0
+    validations:
+      required: false

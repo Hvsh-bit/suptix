@@ -1,0 +1,26 @@
+name: Solicitud de Funcionalidad
+description: Propón una mejora o nueva capacidad para SUPTIX
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema o necesidad
+      placeholder: ¿Qué problema resuelve esta propuesta?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solución propuesta
+      placeholder: Describe cómo debería funcionar manteniendo la seguridad RLS y los 3 estados controlados.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Consideraciones de seguridad o permisos
+      placeholder: ¿Qué roles deberían tener acceso y qué políticas RLS o auditoría aplican?
+    validations:
+      required: false

@@ -16,6 +16,28 @@ test.describe("SUPTIX — Seguridad, Autenticación y UI End-to-End", () => {
     }
   });
 
+  test("expone /api/health con la versión y bloquea rutas privadas en /robots.txt", async ({
+    request,
+  }) => {
+    const health = await request.get("/api/health");
+    expect(health.status()).toBe(200);
+    const body = await health.json();
+    expect(body.status).toBe("ok");
+    expect(body.app).toBe("SUPTIX");
+    expect(body.version).toBe("1.0.0");
+
+    const robots = await request.get("/robots.txt");
+    expect(robots.status()).toBe(200);
+    const robotsText = await robots.text();
+    expect(robotsText).toContain("Disallow: /dashboard");
+    expect(robotsText).toContain("Disallow: /admin");
+
+    const manifest = await request.get("/manifest.webmanifest");
+    expect(manifest.status()).toBe(200);
+    const manifestJson = await manifest.json();
+    expect(manifestJson.short_name).toBe("SUPTIX");
+  });
+
   test("bloquea endpoints de exportación CSV (401) para usuarios no autenticados", async ({
     request,
   }) => {

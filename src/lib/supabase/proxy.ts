@@ -7,6 +7,7 @@ const PUBLIC_PATHS = [
   "/recuperar-clave",
   "/auth/confirm",
   "/auth/error",
+  "/api/health",
 ];
 
 function isPublicPath(pathname: string): boolean {
@@ -82,6 +83,10 @@ export async function updateSession(request: NextRequest) {
   }
 
   const isApiRoute = pathname.startsWith("/api/");
+
+  if (pathname === "/api/health") {
+    return supabaseResponse;
+  }
 
   if (!claims?.sub) {
     if (isApiRoute) {

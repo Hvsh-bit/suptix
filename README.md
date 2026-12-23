@@ -10,6 +10,7 @@
 **Plataforma moderna de gestión de tickets con diseño oscuro Glassmorphism, tablero Kanban en tiempo real, control de SLA y seguridad por capas en PostgreSQL.**
 
 <p>
+  <a href="https://github.com/Hvsh-bit/suptix/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Versión-v1.0.0-FF5A00?style=for-the-badge&labelColor=171717" alt="Versión v1.0.0" /></a>
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16.5-090909?style=for-the-badge&logo=next.js&logoColor=F2F2F2&labelColor=171717" alt="Next.js 16.5" /></a>
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5-090909?style=for-the-badge&logo=typescript&logoColor=FF5A00&labelColor=171717" alt="TypeScript 5" /></a>
   <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-4-090909?style=for-the-badge&logo=tailwindcss&logoColor=FF5A00&labelColor=171717" alt="Tailwind CSS 4" /></a>
@@ -176,14 +177,14 @@ Los roles residen en `public.user_profiles` y están protegidos contra auto-esca
 | Testing & CI | `node:test` (pruebas unitarias y de seguridad) + Playwright E2E + GitHub Actions |
 
 ```text
-sistema-de-tickets-PF/
+suptix/
 ├── docs/images/                  # Banner y capturas visuales para documentación
 ├── e2e/                          # Suite end-to-end con Playwright (suptix.spec.ts)
 ├── public/icons/                 # Iconos PWA y logotipo vectorial de SUPTIX
 ├── src/
-│   ├── app/                      # Rutas App Router, APIs (/api/attachments, /api/export) y metadatos/favicons
+│   ├── app/                      # Rutas App Router, APIs (/api/health, /api/export), robots y favicons
 │   ├── components/               # Componentes de dominio (auth, layout, tickets, admin) y primitivos UI
-│   ├── lib/                      # Clientes Supabase SSR, validación Zod, SLA, CSV seguro y rate limiting
+│   ├── lib/                      # Clientes Supabase SSR, versión, validación Zod, SLA, CSV seguro y rate limiting
 │   ├── services/                 # Servicios de dominio (tickets, administración, correo transaccional)
 │   └── tests/                    # Pruebas unitarias de seguridad, estados, SLA y CSV
 └── supabase/migrations/          # 6 migraciones SQL reproducibles (esquema, RLS, storage, realtime, SLA)
@@ -292,6 +293,7 @@ npm run build        # Compilación completa de producción
 
 | Documento | Descripción |
 | --- | --- |
+| [CHANGELOG.md](./CHANGELOG.md) | Historial de versiones y novedades (`v1.0.0`) |
 | [LICENSE](./LICENSE) | Licencia **MIT** — libre uso, modificación y distribución |
 | [SECURITY.md](./SECURITY.md) | Proceso de divulgación responsable de vulnerabilidades |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Guía para colaborar, abrir issues y enviar Pull Requests |

@@ -13,6 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import { ROLE_META } from "@/lib/constants";
+import { APP_NAME, APP_RELEASE_TAG } from "@/lib/version";
 import type { AppRole, NotificationRow } from "@/types/database.types";
 import {
   AnimatedSidebar,
@@ -217,6 +218,10 @@ export function NavigationDrawer({
                 </button>
               </div>
             )}
+
+            <div className="flex items-center justify-center pt-0.5 text-[10px] font-mono text-[#666666]">
+              {isExpanded ? `${APP_NAME} ${APP_RELEASE_TAG}` : APP_RELEASE_TAG}
+            </div>
           </div>
         )}
       >

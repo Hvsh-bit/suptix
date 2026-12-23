@@ -17,10 +17,9 @@ La seguridad de los datos y el aislamiento entre usuarios y roles son pilares ce
 
 **Por favor, no abras un Issue público en GitHub para reportar fallos de seguridad.**
 
-Utiliza uno de los siguientes canales privados:
+Utiliza el canal privado oficial del repositorio:
 
-1. **GitHub Security Advisories** (recomendado): desde la pestaña **Security → Advisories → Report a vulnerability** del repositorio.
-2. **Contacto privado del mantenedor**: reemplaza este correo antes de publicar (`seguridad@tudominio.cl`).
+1. **GitHub Security Advisories** (canal principal): desde la pestaña **Security → Advisories → Report a vulnerability** en `https://github.com/Hvsh-bit/suptix/security/advisories/new`.
 
 ### Qué incluir en tu reporte
 - Descripción clara de la vulnerabilidad y su impacto potencial.
